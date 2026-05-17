@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LACYB — Laboratorio de Análisis Clínicos y Bacteriológicos en Olavarría. Equipamiento de última generación, resultados online y atención personalizada desde 2006.">
+<title>LACYB · Laboratorio de Análisis Clínicos y Bacteriológicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────
+   0. RESET & ROOT
+───────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+
+:root{
+  /* Palette — medical glassmorphism */
+  --bg:         #f8f7f4;
+  --bg-2:       #eef2f7;
+  --glass:      rgba(255,255,255,0.62);
+  --glass-2:    rgba(255,255,255,0.38);
+  --glass-dark: rgba(10,24,50,0.72);
+  --ink:        #0d1b2e;
+  --ink-soft:   #3a4a5e;
+  --ink-mute:   #7a8a9e;
+  --teal:       #0ea5a0;
+  --teal-2:     #0dd4cc;
+  --blue:       #3b82f6;
+  --mint:       #10b981;
+  --accent:     #0ea5a0;
+  --accent-2:   #3b82f6;
+  --line:       rgba(13,27,46,0.10);
+  --white:      #ffffff;
+  /* Mesh colors */
+  --m1: #c7f4f2;
+  --m2: #bfdbfe;
+  --m3: #d1fae5;
+  --m4: #e0f2fe;
+  /* Type */
+  --sans:   'Inter', system-ui, sans-serif;
+  --display:'Syne', 'Inter', sans-serif;
+  --serif:  'Playfair Display', Georgia, serif;
+  /* Easings */
+  --ease-out: cubic-bezier(0.22,1,0.36,1);
+  --ease-soft:cubic-bezier(0.34,1.56,0.64,1);
+}
+
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+/* ─────────────────────────────────────────────
+   1. SCROLLBAR & PROGRESS
+───────────────────────────────────────────── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px}
+
+.scroll-progress{
+  position:fixed;top:0;left:0;right:0;height:3px;
+  z-index:300;pointer-events:none;
+  background:rgba(14,165,160,0.12);
+}
+.scroll-progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--teal),var(--blue),var(--mint));
+  transform-origin:0 0;transform:scaleX(0);
+  transition:transform .06s linear;
+}
+
+/* ─────────────────────────────────────────────
+   2. CUSTOM CURSOR
+───────────────────────────────────────────── */
+.cursor{
+  position:fixed;top:0;left:0;z-index:9999;
+  pointer-events:none;opacity:0;display:none;
+  transition:opacity .25s var(--ease-out);
+  mix-blend-mode:multiply;
+}
+.cursor.is-ready{opacity:1}
+@media(hover:hover) and (pointer:fine){.cursor{display:block}}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;will-change:transform}
+.cursor-dot{
+  width:6px;height:6px;margin:-3px;
+  background:var(--teal);border-radius:50%;
+}
+.cursor-ring{
+  width:34px;height:34px;margin:-17px;
+  border:1.5px solid var(--teal);border-radius:50%;
+  transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),border-color .3s;
+  opacity:0.6;
+}
+.cursor.is-interactive .cursor-ring{width:52px;height:52px;margin:-26px;border-color:var(--blue);opacity:1}
+.has-cursor,.has-cursor a,.has-cursor button,.has-cursor [data-magnetic]{cursor:none}
+
+/* ─────────────────────────────────────────────
+   3. ANIMATED MESH BACKGROUND
+───────────────────────────────────────────── */
+.mesh-bg{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+}
+.mesh-blob{
+  position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;
+  animation:blobDrift 25s ease-in-out infinite;
+  transform-origin:center;
+}
+.blob-1{
+  width:55vw;height:55vw;
+  background:radial-gradient(circle,var(--m1) 0%,transparent 70%);
+  top:-15%;left:-15%;
+  animation-duration:28s;
+}
+.blob-2{
+  width:45vw;height:45vw;
+  background:radial-gradient(circle,var(--m2) 0%,transparent 70%);
+  top:30%;right:-10%;
+  animation-duration:22s;animation-delay:-8s;
+}
+.blob-3{
+  width:40vw;height:40vw;
+  background:radial-gradient(circle,var(--m3) 0%,transparent 70%);
+  bottom:-10%;left:20%;
+  animation-duration:32s;animation-delay:-15s;
+}
+.blob-4{
+  width:35vw;height:35vw;
+  background:radial-gradient(circle,var(--m4) 0%,transparent 70%);
+  top:55%;left:45%;
+  animation-duration:20s;animation-delay:-5s;
+}
+@keyframes blobDrift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(4%,6%) scale(1.06)}
+  66%{transform:translate(-5%,3%) scale(.94)}
+}
+
+/* ─────────────────────────────────────────────
+   4. NAVIGATION
+───────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1.1rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;
+  transition:background .4s,backdrop-filter .4s,box-shadow .4s;
+}
+nav.scrolled{
+  background:rgba(248,247,244,0.78);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:0 1px 0 var(--line);
+}
+.nav-logo{
+  font-family:var(--display);
+  font-size:1.45rem;font-weight:800;
+  color:var(--ink);text-decoration:none;
+  letter-spacing:-.01em;
+  display:flex;align-items:center;gap:.3rem;
+}
+.nav-logo .logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);display:inline-block;
+  animation:dotPulse 2.5s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.5}}
+.nav-links{
+  display:flex;align-items:center;gap:2.2rem;list-style:none;
+}
+.nav-links a{
+  font-size:.84rem;font-weight:500;color:var(--ink-soft);
+  text-decoration:none;letter-spacing:.04em;text-transform:uppercase;
+  position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;
+  height:1.5px;background:var(--teal);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .35s var(--ease-out);
+}
+.nav-links a:hover{color:var(--teal)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{
+  font-family:var(--display);
+  background:var(--ink);color:var(--white)!important;
+  padding:.55rem 1.4rem;border-radius:2rem;
+  font-size:.83rem!important;font-weight:700!important;
+  letter-spacing:.06em!important;text-transform:uppercase!important;
+  transition:background .3s,transform .2s!important;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.nav-cta:hover{background:var(--teal)!important;transform:translateY(-2px)!important}
+.nav-cta::after{display:none!important}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  background:none;border:none;padding:4px;
+}
+.hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--ink);border-radius:2px;
+  transition:transform .3s var(--ease-out), opacity .3s;
+}
+
+/* ─────────────────────────────────────────────
+   5. HERO
+───────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:10rem 5% 6rem;
+  position:relative;overflow:hidden;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(14,165,160,.25);
+  color:var(--teal);
+  font-size:.76rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:.4rem 1rem;border-radius:2rem;
+  margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .8s .1s var(--ease-out) forwards;
+}
+.hero-eyebrow-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--teal);
+  animation:dotPulse 2s infinite;
+}
+.hero-title{
+  font-family:var(--display);
+  font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:800;line-height:1.05;
+  color:var(--ink);
+  margin-bottom:1.4rem;
+  letter-spacing:-.03em;
+  opacity:0;animation:fadeUp .9s .25s var(--ease-out) forwards;
+}
+.hero-title em{
+  font-family:var(--serif);
+  font-style:italic;font-weight:400;
+  color:var(--teal);
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--ink-soft);line-height:1.75;
+  max-width:480px;margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp .9s .4s var(--ease-out) forwards;
+}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .9s .55s var(--ease-out) forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--ink);color:var(--white);
+  padding:.9rem 2rem;border-radius:3rem;
+  font-family:var(--display);font-weight:700;font-size:.9rem;
+  letter-spacing:.04em;text-decoration:none;
+  transition:background .3s,transform .25s var(--ease-soft);
+}
+.btn-primary:hover{background:var(--teal);transform:translateY(-3px)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--glass);color:var(--ink);
+  backdrop-filter:blur(12px);
+  border:1.5px solid var(--line);
+  padding:.9rem 2rem;border-radius:3rem;
+  font-family:var(--display);font-weight:600;font-size:.9rem;
+  letter-spacing:.04em;text-decoration:none;
+  transition:background .3s,border-color .3s,transform .25s var(--ease-soft);
+}
+.btn-secondary:hover{background:white;border-color:var(--teal);transform:translateY(-3px)}
+[data-magnetic]{isolation:isolate}
+.magnetic-inner{display:inline-flex;align-items:center;justify-content:center;gap:inherit;will-change:transform;transition:transform .8s var(--ease-soft)}
+
+/* hero right panel */
+.hero-card{
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:2rem;padding:2.5rem;
+  box-shadow:0 30px 80px rgba(13,27,46,.08),inset 0 1px 0 rgba(255,255,255,.9);
+  opacity:0;animation:fadeRight 1s .5s var(--ease-out) forwards;
+}
+.hero-card-label{
+  font-size:.76rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-mute);margin-bottom:1.5rem;
+  padding-bottom:1rem;border-bottom:1px solid var(--line);
+}
+.hero-stats-list{display:flex;flex-direction:column;gap:1.3rem}
+.hero-stat{display:flex;align-items:center;gap:1rem}
+.hero-stat-icon{
+  width:44px;height:44px;flex-shrink:0;border-radius:14px;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  box-shadow:0 8px 20px rgba(14,165,160,.3);
+}
+.hero-stat-body{}
+.hero-stat-num{
+  font-family:var(--display);font-size:1.6rem;font-weight:800;
+  color:var(--ink);line-height:1;
+}
+.hero-stat-label{font-size:.8rem;color:var(--ink-mute);margin-top:.15rem}
+.hero-divider{height:1px;background:var(--line);margin:.2rem 0}
+
+/* ─────────────────────────────────────────────
+   6. QUICK ACCESS
+───────────────────────────────────────────── */
+#acceso{padding:0;background:transparent}
+.acceso-wrap{
+  max-width:1200px;margin:0 auto;padding:0 5%;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+}
+.acceso-card{
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:1.4rem;
+  padding:1.8rem 1.4rem;
+  display:flex;flex-direction:column;align-items:center;gap:.8rem;
+  text-decoration:none;color:var(--ink);
+  text-align:center;
+  box-shadow:0 8px 32px rgba(13,27,46,.05);
+  transition:transform .3s var(--ease-soft),box-shadow .3s,background .3s;
+}
+.acceso-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(13,27,46,.1);
+  background:rgba(255,255,255,.85);
+}
+.acceso-icon{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  box-shadow:0 8px 20px rgba(14,165,160,.25);
+}
+.acceso-label{font-family:var(--display);font-weight:600;font-size:.88rem}
+.acceso-sub{font-size:.78rem;color:var(--ink-mute);line-height:1.4}
+
+/* ─────────────────────────────────────────────
+   7. SECTION COMMONS
+───────────────────────────────────────────── */
+section{padding:7rem 5%}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{
+  display:inline-block;
+  font-size:.73rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:.9rem;
+}
+.section-title{
+  font-family:var(--display);
+  font-size:clamp(2rem,3.8vw,3rem);
+  font-weight:800;line-height:1.1;
+  color:var(--ink);margin-bottom:1.1rem;
+  letter-spacing:-.03em;
+}
+.section-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--teal)}
+.section-sub{
+  font-size:1.02rem;color:var(--ink-soft);
+  line-height:1.75;max-width:520px;
+}
+
+/* Reveal */
+[data-reveal]{
+  opacity:0;transform:translateY(44px);
+  transition:opacity .75s var(--ease-out),transform .75s var(--ease-out);
+}
+[data-reveal].is-visible{opacity:1;transform:translateY(0)}
+[data-reveal][data-delay="1"]{transition-delay:.1s}
+[data-reveal][data-delay="2"]{transition-delay:.2s}
+[data-reveal][data-delay="3"]{transition-delay:.3s}
+[data-reveal][data-delay="4"]{transition-delay:.4s}
+[data-reveal][data-delay="5"]{transition-delay:.5s}
+/* Safety net */
+[data-reveal][data-split]{opacity:1;transform:none}
+
+/* ─────────────────────────────────────────────
+   8. NOSOTROS
+───────────────────────────────────────────── */
+#nosotros{background:transparent}
+.nosotros-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.nosotros-visual{position:relative}
+.nosotros-bg-year{
+  font-family:var(--display);font-size:11rem;font-weight:800;
+  color:rgba(14,165,160,.06);
+  position:absolute;top:-3rem;left:-2rem;
+  line-height:1;pointer-events:none;z-index:0;
+  letter-spacing:-.05em;
+}
+.nosotros-main-card{
+  position:relative;z-index:1;
+  background:var(--glass);
+  backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:2rem;padding:2.8rem;
+  box-shadow:0 20px 60px rgba(13,27,46,.07),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.nosotros-main-icon{
+  width:56px;height:56px;border-radius:18px;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;margin-bottom:1.5rem;
+  box-shadow:0 10px 30px rgba(14,165,160,.3);
+}
+.nosotros-main-text{font-size:.96rem;color:var(--ink-soft);line-height:1.8}
+.nosotros-objectives{
+  margin-top:1.8rem;display:flex;flex-direction:column;gap:.75rem;
+}
+.obj-item{
+  display:flex;align-items:flex-start;gap:.8rem;
+  font-size:.9rem;color:var(--ink-soft);
+}
+.obj-icon{
+  width:22px;height:22px;flex-shrink:0;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--mint));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;color:white;font-weight:700;margin-top:.1rem;
+}
+.nosotros-stats-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;
+}
+.stat-glass{
+  background:var(--glass);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:1.4rem;padding:1.5rem;text-align:center;
+  box-shadow:0 8px 24px rgba(13,27,46,.05);
+}
+.stat-glass-num{
+  font-family:var(--display);font-size:2.4rem;font-weight:800;
+  color:var(--teal);line-height:1;
+}
+.stat-glass-label{font-size:.8rem;color:var(--ink-mute);margin-top:.3rem}
+
+/* ─────────────────────────────────────────────
+   9. SERVICIOS
+───────────────────────────────────────────── */
+#servicios{background:transparent}
+.servicios-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3.5rem;gap:2rem;
+}
+.servicios-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;
+}
+.servicio-card{
+  background:var(--glass);
+  backdrop-filter:blur(20px) saturate(140%);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:1.6rem;padding:2rem 1.8rem;
+  box-shadow:0 8px 24px rgba(13,27,46,.05);
+  transition:transform .35s var(--ease-soft),box-shadow .35s,background .3s,border-color .3s;
+  cursor:default;
+}
+.servicio-card:hover{
+  transform:translateY(-8px) scale(1.01);
+  box-shadow:0 28px 60px rgba(13,27,46,.1);
+  background:rgba(255,255,255,.85);
+  border-color:rgba(14,165,160,.3);
+}
+.servicio-card-icon{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  margin-bottom:1.3rem;
+  transition:transform .3s var(--ease-soft);
+}
+.servicio-card:hover .servicio-card-icon{transform:scale(1.1) rotate(-5deg)}
+.servicio-card-title{
+  font-family:var(--display);font-size:1.05rem;font-weight:700;
+  color:var(--ink);margin-bottom:.6rem;
+}
+.servicio-card-desc{font-size:.87rem;color:var(--ink-mute);line-height:1.65}
+/* per-card icon colors */
+.ic-1{background:linear-gradient(135deg,#ffd6a5,#ffadad)}
+.ic-2{background:linear-gradient(135deg,#c7f4f2,#bfdbfe)}
+.ic-3{background:linear-gradient(135deg,#d1fae5,#a7f3d0)}
+.ic-4{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}
+.ic-5{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}
+.ic-6{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
+
+/* ─────────────────────────────────────────────
+   10. INDICACIONES (dark glass strip)
+───────────────────────────────────────────── */
+#indicaciones{
+  background:linear-gradient(160deg,#0d1b2e 0%,#0e2233 60%,#0d2b26 100%);
+  position:relative;overflow:hidden;
+}
+#indicaciones::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(at 10% 20%,rgba(14,165,160,.18) 0%,transparent 50%),
+    radial-gradient(at 90% 80%,rgba(59,130,246,.14) 0%,transparent 50%);
+  pointer-events:none;
+}
+#indicaciones .section-tag{color:rgba(94,234,212,.8)}
+#indicaciones .section-title{color:white}
+#indicaciones .section-sub{color:rgba(255,255,255,.55)}
+.indicaciones-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;
+  margin-top:3rem;
+}
+.ind-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:1.4rem;padding:1.8rem;
+  transition:background .3s,border-color .3s,transform .3s var(--ease-soft);
+}
+.ind-card:hover{
+  background:rgba(14,165,160,.1);
+  border-color:rgba(14,165,160,.35);
+  transform:translateY(-5px);
+}
+.ind-card-icon{font-size:1.6rem;margin-bottom:1rem}
+.ind-card-title{
+  font-family:var(--display);font-size:.98rem;font-weight:700;
+  color:white;margin-bottom:.5rem;
+}
+.ind-card-desc{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.65}
+
+/* ─────────────────────────────────────────────
+   11. RESULTADOS ONLINE
+───────────────────────────────────────────── */
+#resultados{
+  padding:5.5rem 5%;
+  text-align:center;
+}
+.resultados-wrap{
+  max-width:680px;margin:0 auto;
+  background:var(--glass);
+  backdrop-filter:blur(28px) saturate(160%);
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:2.5rem;padding:4rem 3rem;
+  box-shadow:0 30px 80px rgba(13,27,46,.09),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.resultados-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(14,165,160,.1);
+  border:1px solid rgba(14,165,160,.3);
+  color:var(--teal);
+  font-size:.74rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.4rem 1rem;border-radius:2rem;margin-bottom:1.5rem;
+}
+.resultados-badge-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--teal);
+  animation:dotPulse 2s infinite;
+}
+#resultados .section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:0 auto 1rem}
+#resultados .section-sub{margin:0 auto 2.5rem;text-align:center}
+.btn-resultados{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);
+  color:white;
+  padding:1rem 2.8rem;border-radius:3rem;
+  font-family:var(--display);font-weight:700;font-size:1rem;
+  text-decoration:none;
+  box-shadow:0 15px 40px rgba(14,165,160,.3);
+  transition:transform .3s var(--ease-soft),box-shadow .3s;
+}
+.btn-resultados:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(14,165,160,.4)}
+.btn-resultados .arrow{font-size:1.2rem;transition:transform .3s}
+.btn-resultados:hover .arrow{transform:translateX(4px)}
+
+/* ─────────────────────────────────────────────
+   12. CONTACTO
+───────────────────────────────────────────── */
+#contacto{background:transparent}
+.contacto-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;
+}
+.contacto-info{display:flex;flex-direction:column;gap:1.4rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem}
+.contact-item-icon{
+  width:46px;height:46px;flex-shrink:0;border-radius:14px;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem;
+  box-shadow:0 8px 20px rgba(14,165,160,.25);
+}
+.contact-item-label{
+  font-size:.74rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--teal);margin-bottom:.25rem;
+}
+.contact-item-value{font-size:.94rem;color:var(--ink-soft);line-height:1.6}
+
+.horario-box{
+  background:linear-gradient(160deg,#0d1b2e,#0e2233);
+  border-radius:1.4rem;padding:1.8rem;margin-top:1.4rem;
+}
+.horario-title{
+  font-family:var(--display);font-size:.76rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:rgba(94,234,212,.8);margin-bottom:1rem;
+}
+.horario-row{
+  display:flex;justify-content:space-between;
+  color:rgba(255,255,255,.6);font-size:.88rem;
+  padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.horario-row:last-child{border-bottom:none}
+.horario-row strong{color:rgba(255,255,255,.88)}
+
+/* Form */
+.contacto-form{
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:2rem;padding:2.8rem;
+  box-shadow:0 20px 60px rgba(13,27,46,.07),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.form-title{
+  font-family:var(--display);font-size:1.5rem;font-weight:800;
+  color:var(--ink);margin-bottom:1.8rem;letter-spacing:-.02em;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.form-group:last-of-type{margin-bottom:1.5rem}
+.form-group label{
+  font-size:.74rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--ink-mute);
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  padding:.85rem 1.1rem;
+  background:rgba(255,255,255,.7);
+  border:1.5px solid rgba(13,27,46,.1);
+  border-radius:1rem;
+  font-family:var(--sans);font-size:.95rem;color:var(--ink);
+  outline:none;transition:border-color .3s,background .3s;
+  -webkit-appearance:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--teal);
+  background:rgba(255,255,255,.95);
+}
+.form-group textarea{resize:vertical;min-height:105px}
+.form-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--ink) 0%,#1e3a5f 100%);
+  color:white;border:none;
+  padding:1rem;border-radius:1rem;
+  font-family:var(--display);font-weight:700;font-size:1rem;
+  cursor:pointer;
+  transition:background .3s,transform .25s var(--ease-soft),box-shadow .3s;
+  box-shadow:0 8px 25px rgba(13,27,46,.2);
+}
+.form-submit:hover{
+  background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);
+  transform:translateY(-3px);
+  box-shadow:0 15px 35px rgba(14,165,160,.3);
+}
+
+/* ─────────────────────────────────────────────
+   13. FOOTER
+───────────────────────────────────────────── */
+footer{
+  background:linear-gradient(160deg,#0a1222 0%,#0e2233 100%);
+  padding:3.5rem 5% 2rem;
+}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.07);
+  margin-bottom:1.5rem;gap:2rem;flex-wrap:wrap;
+}
+.footer-logo{
+  font-family:var(--display);font-size:1.4rem;font-weight:800;
+  color:white;
+}
+.footer-tagline{font-size:.83rem;color:rgba(255,255,255,.35);margin-top:.3rem}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap}
+.footer-links a{
+  color:rgba(255,255,255,.45);text-decoration:none;
+  font-size:.86rem;transition:color .3s;
+}
+.footer-links a:hover{color:rgba(94,234,212,.8)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  color:rgba(255,255,255,.25);font-size:.8rem;flex-wrap:wrap;gap:1rem;
+}
+
+/* ─────────────────────────────────────────────
+   14. PARALLAX TICKER
+───────────────────────────────────────────── */
+.ticker-band{
+  overflow:hidden;padding:1.2rem 0;
+  background:linear-gradient(90deg,transparent,rgba(14,165,160,.08),transparent);
+  border-top:1px solid rgba(14,165,160,.12);
+  border-bottom:1px solid rgba(14,165,160,.12);
+}
+.ticker-track{
+  display:flex;width:max-content;
+  animation:tickerScroll 28s linear infinite;
+}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{
+  font-family:var(--display);font-size:.8rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);
+  padding:0 2.5rem;white-space:nowrap;
+  display:flex;align-items:center;gap:.6rem;
+}
+.ticker-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--teal);display:inline-block;
+}
+@keyframes tickerScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* ─────────────────────────────────────────────
+   15. KEYFRAMES
+───────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:translateX(0)}}
+
+/* ─────────────────────────────────────────────
+   16. RESPONSIVE — TABLET
+───────────────────────────────────────────── */
+@media(max-width:1024px){
+  .servicios-grid{grid-template-columns:1fr 1fr}
+  .indicaciones-grid{grid-template-columns:1fr 1fr}
+  .nosotros-grid{gap:3rem}
+}
+
+/* ─────────────────────────────────────────────
+   17. RESPONSIVE — MOBILE (< 768px)
+───────────────────────────────────────────── */
+@media(max-width:768px){
+  /* Nav */
+  nav{padding:1rem 5%}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+
+  /* Hero */
+  #hero{padding:7rem 5% 3rem;min-height:auto}
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .hero-card{display:none}
+  .hero-title{font-size:2.4rem;letter-spacing:-.02em}
+  .hero-sub{font-size:.98rem}
+  .hero-btns{flex-direction:column;gap:.8rem}
+  .btn-primary,.btn-secondary{
+    width:100%;justify-content:center;
+    padding:1rem 1.5rem;font-size:.95rem;
+  }
+
+  /* Acceso rápido */
+  .acceso-wrap{
+    grid-template-columns:1fr 1fr;
+    gap:.75rem;padding:0 5%;
+  }
+  .acceso-card{padding:1.3rem 1rem}
+  .acceso-icon{width:44px;height:44px;font-size:1.2rem}
+  .acceso-label{font-size:.82rem}
+  .acceso-sub{font-size:.72rem}
+
+  /* Secciones */
+  section{padding:4rem 5%}
+
+  /* Nosotros */
+  .nosotros-grid{grid-template-columns:1fr;gap:2.5rem}
+  .nosotros-bg-year{font-size:7rem;top:-2rem;left:-1rem}
+  .nosotros-main-card{padding:2rem 1.5rem}
+  .nosotros-stats-grid{grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.5rem}
+  .stat-glass-num{font-size:2rem}
+
+  /* Servicios */
+  .servicios-grid{grid-template-columns:1fr;gap:1rem}
+  .servicios-header{flex-direction:column;align-items:flex-start;margin-bottom:2rem}
+  .servicio-card{padding:1.6rem 1.4rem}
+
+  /* Indicaciones */
+  .indicaciones-grid{grid-template-columns:1fr;gap:1rem;margin-top:2rem}
+  .ind-card{padding:1.4rem}
+
+  /* Resultados */
+  #resultados{padding:3.5rem 5%}
+  .resultados-wrap{padding:2.5rem 1.6rem;border-radius:1.8rem}
+  .btn-resultados{width:100%;justify-content:center;padding:.9rem 1.5rem}
+
+  /* Contacto */
+  .contacto-grid{grid-template-columns:1fr;gap:2.5rem}
+  .contacto-form{padding:2rem 1.4rem;border-radius:1.5rem}
+  .form-row{grid-template-columns:1fr}
+  .form-title{font-size:1.25rem}
+
+  /* Horario */
+  .horario-box{padding:1.4rem}
+  .horario-row{font-size:.83rem}
+
+  /* Footer */
+  footer{padding:2.5rem 5% 1.5rem}
+  .footer-top{flex-direction:column;align-items:flex-start;gap:1.5rem}
+  .footer-links{gap:1.2rem}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+
+  /* Títulos de sección */
+  .section-title{font-size:1.9rem}
+}
+
+/* ─────────────────────────────────────────────
+   18. RESPONSIVE — SMALL MOBILE (< 420px)
+───────────────────────────────────────────── */
+@media(max-width:420px){
+  .hero-title{font-size:2rem}
+  .acceso-wrap{grid-template-columns:1fr 1fr}
+  .acceso-card{padding:1.1rem .8rem}
+  .acceso-label{font-size:.76rem}
+  .acceso-sub{display:none}
+  .nosotros-main-card{padding:1.5rem 1.2rem}
+  .contacto-form{padding:1.6rem 1.2rem}
+  .form-group input,
+  .form-group select,
+  .form-group textarea{font-size:16px}/* evita zoom en iOS */
+  .section-title{font-size:1.7rem}
+  .resultados-wrap{padding:2rem 1.2rem}
+  #indicaciones{padding:3rem 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- MESH BACKGROUND -->
+<div class="mesh-bg" aria-hidden="true">
+  <div class="mesh-blob blob-1"></div>
+  <div class="mesh-blob blob-2"></div>
+  <div class="mesh-blob blob-3"></div>
+  <div class="mesh-blob blob-4"></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" aria-hidden="true">
+  <div class="scroll-progress-fill" id="scrollFill"></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor-dot"></span>
+  <span class="cursor-ring"></span>
+</div>
+
+<!-- ═══════════════════════════
+     NAVEGACIÓN
+════════════════════════════ -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    LAC<span class="logo-dot"></span>YB
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#nosotros">El laboratorio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#indicaciones">Indicaciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="http://www.biodatasa.com.ar/lwcloud/ghiano/login" target="_blank" rel="noopener" class="nav-cta" data-magnetic>
+      <span class="magnetic-inner">Ver resultados →</span>
+    </a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════
+     HERO
+════════════════════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Olavarría · Buenos Aires · Desde 2006
+      </div>
+      <h1 class="hero-title">
+        Resultados que<br>
+        merecés <em>confiar.</em>
+      </h1>
+      <p class="hero-sub">
+        Laboratorio de Análisis Clínicos y Bacteriológicos con 18 años de experiencia, tecnología de última generación y resultados online disponibles las 24 hs.
+      </p>
+      <div class="hero-btns">
+        <a href="#servicios" class="btn-primary" data-magnetic>
+          <span class="magnetic-inner">Nuestros servicios →</span>
+        </a>
+        <a href="http://www.biodatasa.com.ar/lwcloud/ghiano/login" target="_blank" rel="noopener" class="btn-secondary" data-magnetic>
+          <span class="magnetic-inner">Ver mis resultados</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Laboratorio LACYB · 2026</div>
+      <div class="hero-stats-list">
+        <div class="hero-stat">
+          <div class="hero-stat-icon">🔬</div>
+          <div class="hero-stat-body">
+            <div class="hero-stat-num" data-count="18">0</div>
+            <div class="hero-stat-label">Años de trayectoria</div>
+          </div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon">📐</div>
+          <div class="hero-stat-body">
+            <div class="hero-stat-num">200 m²</div>
+            <div class="hero-stat-label">Instalaciones propias</div>
+          </div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon">💻</div>
+          <div class="hero-stat-body">
+            <div class="hero-stat-num">24/7</div>
+            <div class="hero-stat-label">Resultados online en PDF</div>
+          </div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon">🏅</div>
+          <div class="hero-stat-body">
+            <div class="hero-stat-num">Excelencia</div>
+            <div class="hero-stat-label">Personal altamente capacitado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESO RÁPIDO -->
+<div id="acceso" style="padding:0 0 2.5rem">
+  <div class="acceso-wrap">
+    <a href="http://www.biodatasa.com.ar/lwcloud/ghiano/login" target="_blank" rel="noopener" class="acceso-card" data-reveal>
+      <div class="acceso-icon">📋</div>
+      <div class="acceso-label">Resultados online</div>
+      <div class="acceso-sub">Accedé a tus informes en PDF</div>
+    </a>
+    <a href="#indicaciones" class="acceso-card" data-reveal data-delay="1">
+      <div class="acceso-icon">📌</div>
+      <div class="acceso-label">Indicaciones previas</div>
+      <div class="acceso-sub">Preparate para tu extracción</div>
+    </a>
+    <a href="#contacto" class="acceso-card" data-reveal data-delay="2">
+      <div class="acceso-icon">📅</div>
+      <div class="acceso-label">Pedí un turno</div>
+      <div class="acceso-sub">Escribinos y coordinamos</div>
+    </a>
+    <a href="#contacto" class="acceso-card" data-reveal data-delay="3">
+      <div class="acceso-icon">📍</div>
+      <div class="acceso-label">Cómo llegar</div>
+      <div class="acceso-sub">Hornos 3249, Olavarría</div>
+    </a>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-band">
+  <div class="ticker-track" aria-hidden="true">
+    <span class="ticker-item"><span class="ticker-dot"></span>Hemograma completo</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Bacteriología avanzada</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Hormonas y endocrinología</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Resultados online 24/7</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Cultivos clínicos</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Urocultivo y espermograma</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Atención personalizada</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Olavarría desde 2006</span>
+    <!-- duplicated for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span>Hemograma completo</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Bacteriología avanzada</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Hormonas y endocrinología</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Resultados online 24/7</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Cultivos clínicos</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Urocultivo y espermograma</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Atención personalizada</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Olavarría desde 2006</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     QUIÉNES SOMOS
+════════════════════════════ -->
+<section id="nosotros">
+  <div class="section-inner">
+    <div class="nosotros-grid">
+      <div data-reveal>
+        <div class="nosotros-visual">
+          <div class="nosotros-bg-year">2006</div>
+          <div class="nosotros-main-card">
+            <div class="nosotros-main-icon">🧬</div>
+            <p class="nosotros-main-text">
+              LACYB nació el <strong>29 de mayo de 2006</strong> por la voluntad de dos profesionales con la intención de llegar lo más próximo a la excelencia en la atención a sus pacientes.
+            </p>
+            <p class="nosotros-main-text" style="margin-top:1rem">
+              Hoy contamos con un laboratorio de aprox. <strong>200 m²</strong>, equipamiento de última generación y personal altamente capacitado.
+            </p>
+            <div class="nosotros-objectives">
+              <div class="obj-item">
+                <div class="obj-icon">✓</div>
+                Atención eficiente, cálida y respetuosa
+              </div>
+              <div class="obj-item">
+                <div class="obj-icon">✓</div>
+                Rapidez y seguridad en los análisis
+              </div>
+              <div class="obj-item">
+                <div class="obj-icon">✓</div>
+                Incorporación continua de nuevas tecnologías
+              </div>
+              <div class="obj-item">
+                <div class="obj-icon">✓</div>
+                Perfeccionamiento permanente del equipo
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div data-reveal data-delay="2">
+          <span class="section-tag">Quiénes somos</span>
+          <h2 class="section-title">Un laboratorio que <em>crece</em> con vos</h2>
+          <p class="section-sub">
+            Desde nuestros comienzos crecimos sin pausas, sumando tecnología, profesionales y servicios para brindarte siempre lo mejor de la medicina de laboratorio.
+          </p>
+        </div>
+        <div class="nosotros-stats-grid" data-reveal data-delay="3">
+          <div class="stat-glass">
+            <div class="stat-glass-num" data-count="18">0</div>
+            <div class="stat-glass-label">Años de trayectoria</div>
+          </div>
+          <div class="stat-glass">
+            <div class="stat-glass-num" data-count="200">0</div>
+            <div class="stat-glass-label">m² de instalaciones</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════
+     SERVICIOS
+════════════════════════════ -->
+<section id="servicios">
+  <div class="section-inner">
+    <div class="servicios-header">
+      <div data-reveal>
+        <span class="section-tag">Nuestros análisis</span>
+        <h2 class="section-title">Servicios <em>especializados</em></h2>
+        <p class="section-sub">Amplia gama de estudios clínicos y bacteriológicos con tecnología de vanguardia.</p>
+      </div>
+    </div>
+    <div class="servicios-grid">
+      <div class="servicio-card" data-reveal data-delay="1">
+        <div class="servicio-card-icon ic-1">🩸</div>
+        <div class="servicio-card-title">Hemograma y bioquímica</div>
+        <p class="servicio-card-desc">Glucemia, colesterol, triglicéridos, hemograma completo, coagulograma y bioquímica general.</p>
+      </div>
+      <div class="servicio-card" data-reveal data-delay="2">
+        <div class="servicio-card-icon ic-2">🧫</div>
+        <div class="servicio-card-title">Bacteriología y cultivos</div>
+        <p class="servicio-card-desc">Urocultivo, espermocultivo, coprocultivo, cultivo vaginal BACOVA, esputo y antibiogramas.</p>
+      </div>
+      <div class="servicio-card" data-reveal data-delay="3">
+        <div class="servicio-card-icon ic-3">⚗️</div>
+        <div class="servicio-card-title">Hormonas y endocrinología</div>
+        <p class="servicio-card-desc">Cortisol, prolactina, hormonas tiroideas, ritmo circadiano y pruebas funcionales.</p>
+      </div>
+      <div class="servicio-card" data-reveal data-delay="1">
+        <div class="servicio-card-icon ic-4">🔬</div>
+        <div class="servicio-card-title">Parasitología</div>
+        <p class="servicio-card-desc">Parasitológico en materia fecal, test de Graham y coprológico funcional completo.</p>
+      </div>
+      <div class="servicio-card" data-reveal data-delay="2">
+        <div class="servicio-card-icon ic-5">🧪</div>
+        <div class="servicio-card-title">Orina y función renal</div>
+        <p class="servicio-card-desc">Orina completa, orina de 24 hs, sedimento, microalbuminuria y estudios especiales.</p>
+      </div>
+      <div class="servicio-card" data-reveal data-delay="3">
+        <div class="servicio-card-icon ic-6">🏥</div>
+        <div class="servicio-card-title">Estudios especiales</div>
+        <p class="servicio-card-desc">Espermograma, curva de glucosa, sangre oculta, ácido vainilín mandélico y más.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════
+     INDICACIONES
+════════════════════════════ -->
+<section id="indicaciones">
+  <div class="section-inner">
+    <div data-reveal>
+      <span class="section-tag">Antes de tu turno</span>
+      <h2 class="section-title">Indicaciones <em>importantes</em></h2>
+      <p class="section-sub">Para asegurar la exactitud de tus resultados, seguí estas instrucciones según el estudio indicado por tu médico.</p>
+    </div>
+    <div class="indicaciones-grid">
+      <div class="ind-card" data-reveal data-delay="1">
+        <div class="ind-card-icon">🩸</div>
+        <div class="ind-card-title">Extracción de sangre</div>
+        <p class="ind-card-desc">Presioná con firmeza 5 minutos con el brazo extendido. No realices esfuerzos ni cargues peso en esa hora.</p>
+      </div>
+      <div class="ind-card" data-reveal data-delay="2">
+        <div class="ind-card-icon">💊</div>
+        <div class="ind-card-title">Ayuno y medicación</div>
+        <p class="ind-card-desc">Informá siempre todos los medicamentos que tomás. Consultá el ayuno requerido según el tipo de análisis.</p>
+      </div>
+      <div class="ind-card" data-reveal data-delay="3">
+        <div class="ind-card-icon">🧴</div>
+        <div class="ind-card-title">Urocultivo</div>
+        <p class="ind-card-desc">Retención urinaria de 3 hs. Higiene con agua hervida con sal. Descartá el primer chorro y recolectá el chorro medio en frasco estéril.</p>
+      </div>
+      <div class="ind-card" data-reveal data-delay="1">
+        <div class="ind-card-icon">🧬</div>
+        <div class="ind-card-title">Espermograma</div>
+        <p class="ind-card-desc">Abstinencia de 2 a 5 días. Recolección por masturbación en frasco estéril. Remitir dentro de 30 min. Requiere turno previo.</p>
+      </div>
+      <div class="ind-card" data-reveal data-delay="2">
+        <div class="ind-card-icon">🥛</div>
+        <div class="ind-card-title">Curva de glucosa</div>
+        <p class="ind-card-desc">Concurrí en ayunas. La prueba dura aprox. 3 horas. Permanecé sentado y tranquilo durante todo el procedimiento.</p>
+      </div>
+      <div class="ind-card" data-reveal data-delay="3">
+        <div class="ind-card-icon">⏰</div>
+        <div class="ind-card-title">Hormonas (ritmo circadiano)</div>
+        <p class="ind-card-desc">Cortisol y prolactina solo entre las 7:30 y 8:00 hs. Permanecé sentado 20 min. antes. Informá si estás embarazada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════
+     RESULTADOS ONLINE
+════════════════════════════ -->
+<section id="resultados">
+  <div class="resultados-wrap" data-reveal>
+    <div class="resultados-badge">
+      <span class="resultados-badge-dot"></span>
+      Acceso seguro · 24/7
+    </div>
+    <h2 class="section-title">Tus informes,<br><em>cuando los necesités</em></h2>
+    <p class="section-sub">
+      Descargá tus resultados en PDF desde cualquier dispositivo. Rápido, seguro y sin esperar.
+    </p>
+    <a href="http://www.biodatasa.com.ar/lwcloud/ghiano/login" target="_blank" rel="noopener" class="btn-resultados" data-magnetic>
+      <span class="magnetic-inner">
+        Ingresar a resultados
+        <span class="arrow">→</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- TICKER 2 -->
+<div class="ticker-band">
+  <div class="ticker-track" style="animation-direction:reverse;animation-duration:34s" aria-hidden="true">
+    <span class="ticker-item"><span class="ticker-dot"></span>Laboratorio certificado</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Olavarría (7400)</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Tel. 02284 – 412414</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Lun–Vie 7:30 a 12:00</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Resultados en PDF</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Personal especializado</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Laboratorio certificado</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Olavarría (7400)</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Tel. 02284 – 412414</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Lun–Vie 7:30 a 12:00</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Resultados en PDF</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Personal especializado</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     CONTACTO
+════════════════════════════ -->
+<section id="contacto">
+  <div class="section-inner">
+    <div data-reveal style="margin-bottom:3.5rem">
+      <span class="section-tag">Contacto</span>
+      <h2 class="section-title">Estamos para <em>ayudarte</em></h2>
+      <p class="section-sub">Consultá, pedí turno o envianos tu sugerencia. Te respondemos a la brevedad.</p>
+    </div>
+    <div class="contacto-grid">
+      <div>
+        <div class="contacto-info" data-reveal data-delay="1">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Dirección</div>
+              <div class="contact-item-value">Hornos 3249 entre 25 de Mayo y 9 de Julio<br>Olavarría (7400) · Buenos Aires · Argentina</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Teléfono</div>
+              <div class="contact-item-value">02284 – 412414</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">consultaslacyblaboratorio@hotmail.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="horario-box" data-reveal data-delay="2">
+          <div class="horario-title">⏱ Horario de atención</div>
+          <div class="horario-row"><strong>Lunes a viernes</strong><span>7:30 – 12:00 hs</span></div>
+          <div class="horario-row"><strong>Extracción de sangre</strong><span>7:30 – 10:00 hs</span></div>
+          <div class="horario-row"><strong>Espermograma / Espermocultivo</strong><span>Lun–Jue · Con turno</span></div>
+          <div class="horario-row"><strong>Sábados</strong><span>Consultar</span></div>
+        </div>
+      </div>
+      <div class="contacto-form" data-reveal data-delay="3">
+        <div class="form-title">Envianos un mensaje</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre completo">
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="02284 – ...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Motivo</label>
+          <select>
+            <option value="">Seleccioná una opción…</option>
+            <option>Consulta general</option>
+            <option>Solicitar turno</option>
+            <option>Resultado de análisis</option>
+            <option>Indicaciones previas</option>
+            <option>Sugerencia o reclamo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Escribí tu consulta o mensaje…"></textarea>
+        </div>
+        <button class="form-submit" id="formSubmit">Enviar mensaje</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">LACYB</div>
+        <div class="footer-tagline">Laboratorio de Análisis Clínicos y Bacteriológicos</div>
+      </div>
+      <div class="footer-links">
+        <a href="#nosotros">Quiénes somos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#indicaciones">Indicaciones</a>
+        <a href="http://www.biodatasa.com.ar/lwcloud/ghiano/login" target="_blank" rel="noopener">Resultados online</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LACYB · Hornos 3249, Olavarría · 02284 – 412414</span>
+      <span>Todos los derechos reservados</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════
+     JAVASCRIPT — IIFE
+════════════════════════════ -->
+<script defer>
+(function () {
+  "use strict";
+
+  function safe(fn, name) {
+    try { fn(); } catch (e) { console.warn("[LACYB] " + name + ":", e); }
+  }
+
+  /* ── 1. NAV SCROLL ── */
+  safe(function () {
+    var nav = document.getElementById("mainNav");
+    window.addEventListener("scroll", function () {
+      nav.classList.toggle("scrolled", window.scrollY > 60);
+    }, { passive: true });
+  }, "nav");
+
+  /* ── 2. SCROLL PROGRESS ── */
+  safe(function () {
+    var fill = document.getElementById("scrollFill");
+    var raf = null;
+    function update() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+      raf = null;
+    }
+    window.addEventListener("scroll", function () {
+      if (!raf) raf = requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+  }, "progress");
+
+  /* ── 3. CUSTOM CURSOR ── */
+  safe(function () {
+    var cursor = document.getElementById("cursor");
+    if (!cursor || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.documentElement.classList.add("has-cursor");
+    var dot = cursor.querySelector(".cursor-dot");
+    var ring = cursor.querySelector(".cursor-ring");
+    var tx = 0, ty = 0, rx = 0, ry = 0, firstMove = false;
+    window.addEventListener("mousemove", function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (dot) dot.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
+      if (!firstMove) {
+        firstMove = true;
+        rx = tx; ry = ty;
+        if (ring) ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+        cursor.classList.add("is-ready");
+      }
+    }, { passive: true });
+    (function tick() {
+      rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
+      if (ring) ring.style.transform = "translate3d(" + Math.round(rx * 100) / 100 + "px," + Math.round(ry * 100) / 100 + "px,0)";
+      requestAnimationFrame(tick);
+    })();
+    var SEL = "[data-magnetic], .card, .btn-primary, .btn-secondary, .btn-resultados, .acceso-card, .nav-cta, a[href], button";
+    document.addEventListener("mouseover", function (e) {
+      if (e.target.closest(SEL)) cursor.classList.add("is-interactive");
+    });
+    document.addEventListener("mouseout", function (e) {
+      if (e.target.closest(SEL) && !e.relatedTarget?.closest?.(SEL)) cursor.classList.remove("is-interactive");
+    });
+  }, "cursor");
+
+  /* ── 4. REVEAL ON SCROLL ── */
+  safe(function () {
+    var els = document.querySelectorAll("[data-reveal]");
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-visible");
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(function (el) { obs.observe(el); });
+    // Safety net: reveal anything still hidden after 6s
+    setTimeout(function () {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+    }, 6000);
+  }, "reveal");
+
+  /* ── 5. COUNTER ANIMATION ── */
+  safe(function () {
+    var counters = document.querySelectorAll("[data-count]");
+    var countObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var target = parseInt(el.dataset.count, 10);
+        var start = 0;
+        var step = target / 55;
+        var timer = setInterval(function () {
+          start += step;
+          if (start >= target) {
+            el.textContent = target + "+";
+            clearInterval(timer);
+          } else {
+            el.textContent = Math.floor(start);
+          }
+        }, 22);
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { countObs.observe(el); });
+  }, "counter");
+
+  /* ── 6. MAGNETIC BUTTONS ── */
+  safe(function () {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.querySelectorAll("[data-magnetic]").forEach(function (el) {
+      var inner = el.querySelector(".magnetic-inner");
+      if (!inner) return;
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        tx = ((e.clientX - r.left) - r.width / 2) * 0.14;
+        ty = ((e.clientY - r.top) - r.height / 2) * 0.14;
+        if (!raf) raf = requestAnimationFrame(loop);
+      });
+      el.addEventListener("mouseleave", function () {
+        tx = 0; ty = 0;
+        if (!raf) raf = requestAnimationFrame(loop);
+      });
+      el.addEventListener("mousedown", function () {
+        tx = 0; ty = 0; cx = 0; cy = 0;
+        inner.style.transform = "translate3d(0,0,0)";
+        if (raf) { cancelAnimationFrame(raf); raf = null; }
+      });
+      function loop() {
+        cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+        inner.style.transform = "translate3d(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px,0)";
+        raf = (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) ? requestAnimationFrame(loop) : null;
+      }
+    });
+  }, "magnetic");
+
+  /* ── 7. SMOOTH ANCHOR SCROLL ── */
+  safe(function () {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      var targetEl = document.querySelector(id);
+      if (!targetEl) return;
+      e.preventDefault();
+      var offset = targetEl.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: offset, behavior: "smooth" });
+      // close mobile menu if open
+      var links = document.getElementById("navLinks");
+      if (links && links.style.position === "fixed") {
+        links.style.cssText = "";
+      }
+    });
+  }, "anchors");
+
+  /* ── 8. HAMBURGER MOBILE NAV ── */
+  safe(function () {
+    var ham = document.getElementById("hamburger");
+    var links = document.getElementById("navLinks");
+    var open = false;
+    function openMenu() {
+      open = true;
+      links.style.cssText = [
+        "display:flex",
+        "flex-direction:column",
+        "position:fixed",
+        "inset:0",
+        "background:rgba(248,247,244,0.97)",
+        "backdrop-filter:blur(24px)",
+        "-webkit-backdrop-filter:blur(24px)",
+        "align-items:center",
+        "justify-content:center",
+        "gap:2.2rem",
+        "z-index:190",
+        "padding:2rem"
+      ].join(";");
+      links.querySelectorAll("a").forEach(function (a) {
+        a.style.fontSize = "1.5rem";
+        a.style.fontFamily = "var(--display)";
+        a.style.fontWeight = "700";
+        a.style.color = "var(--ink)";
+        a.style.textTransform = "uppercase";
+        a.style.letterSpacing = "0.04em";
+      });
+      ham.children[0].style.transform = "rotate(45deg) translate(5px,5px)";
+      ham.children[1].style.opacity = "0";
+      ham.children[2].style.transform = "rotate(-45deg) translate(5px,-5px)";
+    }
+    function closeMenu() {
+      open = false;
+      links.style.cssText = "";
+      links.querySelectorAll("a").forEach(function (a) {
+        a.style.cssText = "";
+      });
+      ham.children[0].style.transform = "";
+      ham.children[1].style.opacity = "";
+      ham.children[2].style.transform = "";
+    }
+    ham.addEventListener("click", function () { open ? closeMenu() : openMenu(); });
+    links.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeMenu);
+    });
+  }, "hamburger");
+
+  /* ── 9. FORM SUBMIT ── */
+  safe(function () {
+    var btn = document.getElementById("formSubmit");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      btn.textContent = "✓ Mensaje enviado";
+      btn.style.background = "linear-gradient(135deg,var(--teal) 0%,var(--mint) 100%)";
+      btn.disabled = true;
+    });
+  }, "form");
+
+  /* ── 10. PARALLAX on blobs (subtle) ── */
+  safe(function () {
+    var blobs = document.querySelectorAll(".mesh-blob");
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY;
+      if (blobs[0]) blobs[0].style.transform = "translateY(" + y * 0.08 + "px)";
+      if (blobs[1]) blobs[1].style.transform = "translateY(" + (-y * 0.06) + "px)";
+      if (blobs[2]) blobs[2].style.transform = "translateY(" + y * 0.04 + "px)";
+    }, { passive: true });
+  }, "parallax");
+
+})();
+</script>
+
+</body>
+</html>
